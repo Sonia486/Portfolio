@@ -33,11 +33,6 @@ const SparklesIcon = ({ className }) => (
   </svg>
 )
 
-const ResumeIcon = ({ className }) => (
-  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-  </svg>
-)
 
 // Animation Variants
 const containerVariants = {
@@ -170,20 +165,6 @@ export default function Hero() {
               >
                 <ExternalLinkIcon className="w-4 h-4 relative z-10" />
                 <span className="relative z-10">View Projects</span>
-              </Link>
-            </motion.div>
-            
-            {/* ✅ View Resume - Using Link (NEW) */}
-            <motion.div
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Link
-                to="/resume-print"
-                className="px-8 py-3 glass-card rounded-xl font-poppins font-semibold text-sm flex items-center gap-2 hover:border-purple-400/50 transition-all hover:shadow-[0_0_20px_rgba(168,85,247,0.3)]"
-              >
-                <ResumeIcon className="w-4 h-4" />
-                View Resume
               </Link>
             </motion.div>
             
