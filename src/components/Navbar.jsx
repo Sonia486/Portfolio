@@ -24,6 +24,7 @@ const XIcon = ({ className }) => (
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'Projects', path: '/projects' },
+  { name: 'Internships', path: '/internships' },
   { name: 'Contact', path: '/contact' },
 ]
 
