@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import GlitchText from '../components/GlitchText'
 
 // ========== CUSTOM SVG ICONS ==========
 const GitHubIcon = ({ className }) => (
@@ -56,6 +55,48 @@ const skillGroups = [
   },
 ]
 
+// ========== TYPING ANIMATION (speed yahan se badlein, milliseconds) ==========
+const TYPE_SPEED = 110 // har letter likhne ka time
+const DELETE_SPEED = 60 // har letter mitane ka time
+const HOLD_TIME = 2500 // poora title kitni der ruke
+
+function TypingRole() {
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [length, setLength] = useState(0)
+  const [deleting, setDeleting] = useState(false)
+  const role = roles[roleIndex]
+
+  useEffect(() => {
+    let delay = deleting ? DELETE_SPEED : TYPE_SPEED
+    if (!deleting && length === role.length) delay = HOLD_TIME
+
+    const timer = setTimeout(() => {
+      if (!deleting && length === role.length) {
+        setDeleting(true)
+      } else if (deleting && length === 0) {
+        setDeleting(false)
+        setRoleIndex((current) => (current + 1) % roles.length)
+      } else {
+        setLength(length + (deleting ? -1 : 1))
+      }
+    }, delay)
+
+    return () => clearTimeout(timer)
+  }, [length, deleting, role])
+
+  return (
+    <span aria-label={role}>
+      <span aria-hidden="true" className="gradient-text">{role.slice(0, length)}</span>
+      <motion.span
+        aria-hidden="true"
+        className="inline-block w-[2px] h-[1em] ml-1 align-middle bg-cyan-400"
+        animate={{ opacity: [1, 0, 1] }}
+        transition={{ duration: 1, repeat: Infinity }}
+      />
+    </span>
+  )
+}
+
 // Animation Variants
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -93,15 +134,6 @@ const slideInRight = {
 }
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0)
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex((current) => (current + 1) % roles.length)
-    }, 3000)
-    return () => clearInterval(timer)
-  }, [])
-
   return (
     <section className="relative min-h-screen flex items-center px-6 pt-24 pb-28 overflow-hidden">
       {/* Background Grid Effect */}
@@ -136,7 +168,7 @@ export default function Hero() {
           {/* Name with Glow Effect */}
           <motion.div variants={itemVariants} className="relative">
             <motion.h1
-              className="font-poppins text-5xl md:text-7xl font-bold leading-tight"
+              className="font-poppins text-4xl sm:text-5xl md:text-7xl font-bold leading-tight"
               whileHover={{ scale: 1.02 }}
               transition={{ type: 'spring', stiffness: 300 }}
             >
@@ -167,19 +199,8 @@ export default function Hero() {
             >
               <SparklesIcon className="w-5 h-5 text-purple-400" />
             </motion.div>
-            <h2 className="font-poppins text-xl md:text-2xl text-gray-300 tracking-wide">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={roles[roleIndex]}
-                  className="inline-block"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <GlitchText text={roles[roleIndex]} />
-                </motion.span>
-              </AnimatePresence>
+            <h2 className="font-poppins text-lg sm:text-xl md:text-2xl text-gray-300 tracking-wide min-h-[2rem]">
+              <TypingRole />
             </h2>
           </motion.div>
 
