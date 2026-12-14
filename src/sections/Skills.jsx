@@ -77,10 +77,56 @@ const skillGroups = [
   },
 ]
 
+// ========== SLIDING ANIMATION ==========
+const SECONDS_PER_SKILL = 3.5 // bara number = slow speed
+
+const marqueeStyles = `
+  .skills-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .skills-track {
+    display: flex;
+    width: max-content;
+    animation: skills-scroll linear infinite;
+    will-change: transform;
+  }
+  .skills-marquee:hover .skills-track { animation-play-state: paused; }
+  @keyframes skills-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skills-marquee { -webkit-mask-image: none; mask-image: none; }
+    .skills-track { animation: none; width: auto; flex-wrap: wrap; row-gap: 0.75rem; }
+    .skills-copy { display: none; }
+  }
+`
+
+function SkillTile({ name, image, icon: Icon, invert, hidden, extra }) {
+  return (
+    <li aria-hidden={hidden || undefined} className={`shrink-0 pr-3 ${extra ? 'skills-copy' : ''}`}>
+      <div className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 sm:px-4 py-3 whitespace-nowrap transition duration-300 hover:border-white/30 hover:bg-white/[0.09]">
+        <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] transition-transform duration-300 group-hover:scale-110">
+          {image ? (
+            <img src={image} alt="" className={`h-5 w-5 sm:h-6 sm:w-6 object-contain ${invert ? 'invert' : ''}`} />
+          ) : (
+            <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-300" />
+          )}
+        </span>
+        <span className="text-sm font-medium text-gray-200 pr-1">{name}</span>
+      </div>
+    </li>
+  )
+}
+
 // ========== CATEGORY ROW ==========
 function SkillGroup({ group, index }) {
   const reduceMotion = useReducedMotion()
   const GroupIcon = group.icon
+  // chhoti list ko repeat karte hain taake row mein khali jagah na aaye
+  const loop = Array.from({ length: Math.ceil(8 / group.skills.length) }, () => group.skills).flat()
 
   return (
     <motion.article
@@ -88,7 +134,7 @@ function SkillGroup({ group, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl shadow-xl shadow-black/30 lg:grid lg:grid-cols-[280px_1fr]"
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl shadow-xl shadow-black/30 lg:grid lg:grid-cols-[280px_minmax(0,1fr)]"
     >
       {/* Category */}
       <div className="relative flex items-center gap-4 p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-white/10 bg-white/[0.02]">
@@ -102,24 +148,19 @@ function SkillGroup({ group, index }) {
         </div>
       </div>
 
-      {/* Skills */}
-      <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 content-center gap-3 p-4 sm:p-6">
-        {group.skills.map(({ name, image, icon: Icon, invert }) => (
-          <li
-            key={name}
-            className="group flex flex-col sm:flex-row items-center gap-2 sm:gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-4 sm:py-3 text-center sm:text-left transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.08] hover:shadow-lg hover:shadow-black/40"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] transition-transform duration-300 group-hover:scale-110">
-              {image ? (
-                <img src={image} alt="" loading="lazy" className={`h-6 w-6 object-contain ${invert ? 'invert' : ''}`} />
-              ) : (
-                <Icon className="h-6 w-6 text-emerald-300" />
-              )}
-            </span>
-            <span className="text-sm font-medium leading-snug text-gray-200">{name}</span>
-          </li>
-        ))}
-      </ul>
+      {/* Skills (sliding row) */}
+      <div className="skills-marquee min-w-0 self-center py-4 sm:py-6">
+        <ul className="skills-track" style={{ animationDuration: `${loop.length * SECONDS_PER_SKILL}s` }}>
+          {[...loop, ...loop].map((skill, i) => (
+            <SkillTile
+              key={`${skill.name}-${i}`}
+              {...skill}
+              hidden={i >= group.skills.length}
+              extra={i >= group.skills.length}
+            />
+          ))}
+        </ul>
+      </div>
     </motion.article>
   )
 }
@@ -127,6 +168,7 @@ function SkillGroup({ group, index }) {
 export default function Skills() {
   return (
     <section className="relative z-10 py-16 md:py-20 px-4 sm:px-6 overflow-hidden">
+      <style>{marqueeStyles}</style>
       <div className="max-w-6xl mx-auto">
         {/* Section Title */}
         <motion.div
