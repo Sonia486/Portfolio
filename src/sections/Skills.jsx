@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 // ========== CUSTOM SVG ICONS ==========
 const HTMLIcon = ({ className }) => (
@@ -107,93 +107,100 @@ const ServerIcon = ({ className }) => (
 const skillGroups = [
   {
     title: 'Web Development',
-    accent: 'from-purple-400 to-cyan-400',
+    description: 'Responsive, modern websites',
+    icon: CodeIcon,
+    accent: 'from-purple-500 to-cyan-500',
+    text: 'text-cyan-300',
     skills: [
-      { icon: HTMLIcon, name: 'HTML', color: 'from-orange-500 to-red-500' },
-      { icon: CSSIcon, name: 'CSS', color: 'from-blue-500 to-cyan-500' },
-      { icon: JSIcon, name: 'JavaScript', color: 'from-yellow-500 to-amber-500' },
-      { icon: ReactIcon, name: 'React', color: 'from-cyan-500 to-purple-500' },
-      { icon: GitIcon, name: 'Git', color: 'from-orange-600 to-red-600' },
-      { icon: GitHubIcon, name: 'GitHub', color: 'from-gray-500 to-gray-700' },
-      { icon: ResponsiveIcon, name: 'Responsive', color: 'from-green-500 to-emerald-500' },
+      { icon: HTMLIcon, name: 'HTML' },
+      { icon: CSSIcon, name: 'CSS' },
+      { icon: JSIcon, name: 'JavaScript' },
+      { icon: ReactIcon, name: 'React' },
+      { icon: GitIcon, name: 'Git' },
+      { icon: GitHubIcon, name: 'GitHub' },
+      { icon: ResponsiveIcon, name: 'Responsive' },
     ],
   },
   {
     title: 'Android App Development',
-    accent: 'from-emerald-400 to-cyan-400',
+    description: 'Native and cross-platform apps',
+    icon: AndroidAppIcon,
+    accent: 'from-emerald-500 to-teal-500',
+    text: 'text-emerald-300',
     skills: [
-      { icon: CodeIcon, name: 'Kotlin', color: 'from-purple-500 to-fuchsia-500' },
-      { icon: LayersIcon, name: 'Jetpack Compose', color: 'from-emerald-500 to-teal-500' },
-      { icon: PhoneIcon, name: 'Flutter', color: 'from-sky-500 to-blue-600' },
-      { icon: TargetIcon, name: 'Dart', color: 'from-cyan-500 to-blue-500' },
-      { icon: FlameIcon, name: 'Firebase', color: 'from-amber-500 to-orange-600' },
-      { icon: AndroidAppIcon, name: 'Android Studio', color: 'from-green-500 to-emerald-600' },
+      { icon: CodeIcon, name: 'Kotlin' },
+      { icon: LayersIcon, name: 'Jetpack Compose' },
+      { icon: PhoneIcon, name: 'Flutter' },
+      { icon: TargetIcon, name: 'Dart' },
+      { icon: FlameIcon, name: 'Firebase' },
+      { icon: AndroidAppIcon, name: 'Android Studio' },
     ],
   },
   {
     title: 'AI Development',
-    accent: 'from-pink-400 to-purple-400',
+    description: 'Machine learning powered solutions',
+    icon: BrainIcon,
+    accent: 'from-fuchsia-500 to-purple-500',
+    text: 'text-fuchsia-300',
     skills: [
-      { icon: PythonIcon, name: 'Python', color: 'from-blue-500 to-indigo-500' },
-      { icon: BrainIcon, name: 'TensorFlow', color: 'from-orange-500 to-amber-500' },
-      { icon: NetworkIcon, name: 'Keras', color: 'from-rose-500 to-pink-600' },
-      { icon: ServerIcon, name: 'Flask', color: 'from-slate-500 to-slate-700' },
+      { icon: PythonIcon, name: 'Python' },
+      { icon: BrainIcon, name: 'TensorFlow' },
+      { icon: NetworkIcon, name: 'Keras' },
+      { icon: ServerIcon, name: 'Flask' },
     ],
   },
 ]
 
-// ========== 3D GLASS CARD ==========
-function GlassSkillCard({ icon: Icon, name, color, index }) {
+// ========== CATEGORY CARD ==========
+function SkillGroup({ group, index }) {
   const reduceMotion = useReducedMotion()
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const spring = { stiffness: 200, damping: 20 }
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [12, -12]), spring)
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), spring)
-
-  const handlePointerMove = (event) => {
-    if (reduceMotion || event.pointerType !== 'mouse') return
-    const rect = event.currentTarget.getBoundingClientRect()
-    mouseX.set((event.clientX - rect.left) / rect.width - 0.5)
-    mouseY.set((event.clientY - rect.top) / rect.height - 0.5)
-  }
-
-  const resetTilt = () => {
-    mouseX.set(0)
-    mouseY.set(0)
-  }
+  const GroupIcon = group.icon
 
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 30, rotateX: reduceMotion ? 0 : -35 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, delay: index * 0.07, ease: 'easeOut' }}
-      style={{ transformPerspective: 800 }}
-      className="w-[calc(50%-0.375rem)] sm:w-36 lg:w-[8.75rem]"
+    <motion.article
+      initial={{ opacity: 0, y: reduceMotion ? 0 : 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, delay: index * 0.15, ease: 'easeOut' }}
+      className="h-full"
     >
-      <div className="h-full" style={{ perspective: 800 }} onPointerMove={handlePointerMove} onPointerLeave={resetTilt}>
-        <motion.div
-          style={{ rotateX, rotateY }}
-          whileHover={reduceMotion ? undefined : { y: -6 }}
-          className="group relative h-full flex flex-col items-center gap-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-xl px-3 py-5 shadow-lg shadow-black/30 transition-[border-color,box-shadow] duration-300 hover:border-white/30 hover:shadow-xl hover:shadow-purple-500/20"
-        >
-          {/* Glass shine */}
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent" />
-          <span className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/15 to-transparent transition-all duration-700 group-hover:left-[150%]" />
+      <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-5 sm:p-7 shadow-xl shadow-black/30 transition duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:shadow-2xl">
+        {/* Top accent line and soft glow */}
+        <span className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${group.accent}`} />
+        <span className={`pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-gradient-to-br ${group.accent} opacity-10 blur-3xl transition-opacity duration-500 group-hover:opacity-25`} />
 
-          <motion.span
-            animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: index * 0.2 }}
-            className={`relative flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${color} text-white shadow-lg shadow-black/40 ring-1 ring-white/20`}
-          >
-            <Icon className="w-6 h-6" />
-          </motion.span>
+        {/* Header */}
+        <div className="relative flex items-center gap-4 pb-5 mb-5 border-b border-white/10">
+          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${group.accent} text-white shadow-lg`}>
+            <GroupIcon className="w-6 h-6" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-poppins text-base sm:text-lg font-semibold leading-snug text-white">{group.title}</h3>
+            <p className="text-xs text-gray-400 mt-1">{group.description}</p>
+          </div>
+        </div>
 
-          <span className="relative text-center text-sm font-medium text-gray-200">{name}</span>
-        </motion.div>
+        {/* Skills */}
+        <ul className="relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
+          {group.skills.map(({ icon: Icon, name }, skillIndex) => (
+            <motion.li
+              key={name}
+              initial={{ opacity: 0, x: reduceMotion ? 0 : -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.2 + skillIndex * 0.06 }}
+            >
+              <div className="h-full flex flex-col sm:flex-row items-center gap-2 sm:gap-3 rounded-xl border border-white/5 bg-white/[0.03] px-2 sm:px-3 py-3 sm:py-2.5 text-center sm:text-left transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.08]">
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 ${group.text}`}>
+                  <Icon className="w-4 h-4" />
+                </span>
+                <span className="text-sm font-medium text-gray-200">{name}</span>
+              </div>
+            </motion.li>
+          ))}
+        </ul>
       </div>
-    </motion.li>
+    </motion.article>
   )
 }
 
@@ -225,25 +232,9 @@ export default function Skills() {
         </motion.div>
 
         {/* Skill Groups */}
-        <div className="space-y-8 md:space-y-10">
-          {skillGroups.map((group) => (
-            <div
-              key={group.title}
-              className="rounded-3xl border border-white/10 bg-white/[0.02] p-3 sm:p-6 md:p-8 shadow-2xl shadow-black/20"
-            >
-              <div className="flex flex-col items-center mb-6">
-                <h3 className="font-poppins text-lg sm:text-xl font-semibold text-white text-center">
-                  {group.title}
-                </h3>
-                <span className={`mt-2 h-0.5 w-12 rounded-full bg-gradient-to-r ${group.accent}`} />
-              </div>
-
-              <ul className="flex flex-wrap justify-center gap-3 sm:gap-4">
-                {group.skills.map((skill, index) => (
-                  <GlassSkillCard key={skill.name} {...skill} index={index} />
-                ))}
-              </ul>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
+          {skillGroups.map((group, index) => (
+            <SkillGroup key={group.title} group={group} index={index} />
           ))}
         </div>
       </div>
