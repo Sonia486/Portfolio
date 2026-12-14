@@ -1,13 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useMotionTemplate,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import BackgroundAnimation from '../components/BackgroundAnimation'
 
 const asset = (fileName) => `${import.meta.env.BASE_URL}images/${fileName}`
@@ -68,7 +60,6 @@ const sections = [
         description: 'Completion certificate for the 6-week Front End Development Internship Program at WebEra Solutions PK.',
         image: asset('WeberaIntern.png'),
         fileName: 'WebEra-Internship-Certificate.png',
-        gradient: 'from-teal-500 to-cyan-500',
         icon: AwardIcon,
       },
     ],
@@ -89,7 +80,6 @@ const sections = [
         description: 'Offer letter for the position of Front End Development Intern at Auspify Technologies.',
         image: asset('Auspifyoffer.png'),
         fileName: 'Auspify-Offer-Letter.png',
-        gradient: 'from-purple-500 to-cyan-500',
         icon: BriefcaseIcon,
       },
       {
@@ -101,15 +91,14 @@ const sections = [
         description: 'Six-week front-end development internship offer focused on HTML, CSS, JavaScript, Bootstrap and React.js.',
         image: asset('WebEraoffer.png'),
         fileName: 'WebEra-Offer-Letter.png',
-        gradient: 'from-fuchsia-500 to-purple-600',
         icon: BriefcaseIcon,
       },
     ],
   },
   {
     key: 'interview',
-    heading: 'Interview',
-    highlight: 'Certificate',
+    heading: 'Certificate by',
+    highlight: 'USA Company',
     icon: SparklesIcon,
     featured: true,
     items: [
@@ -122,7 +111,6 @@ const sections = [
         description: 'Certificate for outstanding performance during micro1’s AI interview process.',
         image: asset('Micro1.png'),
         fileName: 'Micro1-AI-Interview-Certificate.png',
-        gradient: 'from-amber-500 to-rose-500',
         icon: SparklesIcon,
       },
     ],
@@ -133,156 +121,102 @@ const sections = [
 function SectionHeading({ heading, highlight, icon: Icon }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30, rotateX: -60 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.6 }}
-      transition={{ duration: 0.7, ease: 'easeOut' }}
-      style={{ transformPerspective: 800 }}
-      className="flex items-center justify-center gap-3 sm:gap-5 mb-8 md:mb-10"
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+      className="flex items-center gap-3 sm:gap-4 mb-6 md:mb-8"
     >
-      <span className="h-px flex-1 max-w-[140px] bg-gradient-to-r from-transparent to-purple-400" />
+      <span className="shrink-0 p-2.5 rounded-xl border border-white/10 bg-white/5 text-cyan-300">
+        <Icon className="w-5 h-5" />
+      </span>
 
-      <motion.span
-        animate={{ rotateY: [0, 360] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
-        className="shrink-0 p-2 sm:p-3 rounded-xl bg-gradient-to-br from-purple-500 to-cyan-500 text-white shadow-lg shadow-purple-500/30"
-      >
-        <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
-      </motion.span>
-
-      <h2 className="font-poppins text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center">
+      <h2 className="font-poppins text-xl sm:text-2xl md:text-3xl font-semibold text-white">
         {heading} <span className="gradient-text">{highlight}</span>
       </h2>
 
-      <span className="h-px flex-1 max-w-[140px] bg-gradient-to-l from-transparent to-cyan-400" />
+      <span className="hidden sm:block h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
     </motion.div>
   )
 }
 
-// ========== 3D TILT CARD ==========
+// ========== DOCUMENT CARD ==========
 function DocumentCard({ doc, featured, index, onView }) {
   const Icon = doc.icon
   const reduceMotion = useReducedMotion()
 
-  // mouse position: 0 to 1
-  const mouseX = useMotionValue(0.5)
-  const mouseY = useMotionValue(0.5)
-  const spring = { stiffness: 150, damping: 18 }
-  const maxTilt = reduceMotion ? 0 : featured ? 6 : 9
-
-  const rotateX = useSpring(useTransform(mouseY, [0, 1], [maxTilt, -maxTilt]), spring)
-  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-maxTilt, maxTilt]), spring)
-
-  const glareX = useTransform(mouseX, [0, 1], ['0%', '100%'])
-  const glareY = useTransform(mouseY, [0, 1], ['0%', '100%'])
-  const glare = useMotionTemplate`radial-gradient(circle at ${glareX} ${glareY}, rgba(255,255,255,0.14), transparent 55%)`
-
-  const handlePointerMove = (event) => {
-    if (event.pointerType !== 'mouse') return
-    const rect = event.currentTarget.getBoundingClientRect()
-    mouseX.set((event.clientX - rect.left) / rect.width)
-    mouseY.set((event.clientY - rect.top) / rect.height)
-  }
-
-  const resetTilt = () => {
-    mouseX.set(0.5)
-    mouseY.set(0.5)
-  }
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60, scale: 0.92 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 40, rotateX: reduceMotion ? 0 : 8 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, delay: index * 0.15, ease: 'easeOut' }}
+      transition={{ duration: 0.6, delay: index * 0.12, ease: 'easeOut' }}
+      style={{ transformPerspective: 1200 }}
       className="h-full"
     >
-      <div className="h-full" style={{ perspective: 1200 }} onPointerMove={handlePointerMove} onPointerLeave={resetTilt}>
-        <motion.article
-          style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-          className="relative h-full group"
+      <motion.article
+        whileHover={reduceMotion ? undefined : { y: -6 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className={`group h-full flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10101c]/85 backdrop-blur shadow-lg shadow-black/30 transition-[border-color,box-shadow] duration-300 hover:border-cyan-400/40 hover:shadow-2xl hover:shadow-cyan-500/10 ${featured ? 'lg:grid lg:grid-cols-5' : ''}`}
+      >
+        {/* Image Preview */}
+        <button
+          type="button"
+          onClick={() => onView(doc)}
+          className={`flex items-center justify-center w-full overflow-hidden bg-white/[0.03] p-4 sm:p-6 border-white/10 border-b ${featured ? 'lg:col-span-3 lg:border-b-0 lg:border-r' : ''}`}
+          aria-label={`Open ${doc.title}`}
         >
-          {/* Glowing border */}
-          <div className={`absolute -inset-0.5 rounded-3xl bg-gradient-to-br ${doc.gradient} opacity-20 blur-lg group-hover:opacity-50 transition-opacity duration-500`} />
+          <img
+            src={doc.image}
+            alt={`${doc.company} - ${doc.title}`}
+            loading="lazy"
+            className={`w-full object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-[1.03] ${featured ? 'h-52 sm:h-72 lg:h-80' : 'h-52 sm:h-72'}`}
+          />
+        </button>
 
-          {/* Card background */}
-          <div className="absolute inset-0">
-            <div className="glass-card w-full h-full" />
-          </div>
-          <div className="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
-            <div className={`absolute inset-0 bg-gradient-to-br ${doc.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-500`} />
-            <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
-            <motion.div style={{ background: glare }} className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        {/* Content */}
+        <div className={`flex flex-col flex-grow p-5 sm:p-6 ${featured ? 'lg:col-span-2 lg:justify-center lg:p-8' : ''}`}>
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 w-fit rounded-full border border-cyan-400/25 bg-cyan-400/10 text-xs font-medium text-cyan-200">
+            <Icon className="w-3.5 h-3.5" />
+            {doc.type}
           </div>
 
-          <div
-            style={{ transformStyle: 'preserve-3d' }}
-            className={`relative p-4 sm:p-6 h-full flex flex-col ${featured ? 'lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center' : ''}`}
-          >
-            {/* Image Preview */}
+          <h3 className="font-poppins text-lg sm:text-xl font-semibold leading-snug text-white mb-1">
+            {doc.title}
+          </h3>
+
+          <div className="text-sm font-medium text-purple-300 mb-3">{doc.company}</div>
+
+          <p className={`text-sm leading-relaxed text-gray-400 mb-4 ${featured ? '' : 'flex-grow'}`}>
+            {doc.description}
+          </p>
+
+          <div className="text-xs text-gray-500 pb-4 mb-4 border-b border-white/10">{doc.date}</div>
+
+          {/* Actions */}
+          <div className="flex flex-wrap gap-3">
             <motion.button
               type="button"
               onClick={() => onView(doc)}
-              style={{ z: 40 }}
-              className={`block w-full rounded-2xl overflow-hidden bg-white p-2 shadow-xl shadow-black/30 ${featured ? 'mb-5 lg:mb-0' : 'mb-5'}`}
-              aria-label={`Open ${doc.title}`}
+              whileTap={{ scale: 0.97 }}
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-white bg-gradient-to-r from-purple-600 to-cyan-600 hover:brightness-110 transition"
             >
-              <img
-                src={doc.image}
-                alt={`${doc.company} - ${doc.title}`}
-                loading="lazy"
-                className={`w-full object-contain rounded-xl transition-transform duration-500 group-hover:scale-105 ${featured ? 'h-52 sm:h-72 lg:h-80' : 'h-52 sm:h-72'}`}
-              />
+              <EyeIcon className="w-4 h-4" />
+              View
             </motion.button>
 
-            {/* Content */}
-            <motion.div style={{ z: 30 }} className="flex flex-col flex-grow">
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r ${doc.gradient} text-xs font-medium text-white w-fit`}>
-                  <Icon className="w-4 h-4" />
-                  {doc.type}
-                </div>
-                <div className="font-poppins text-xs text-gray-500">0{doc.id}</div>
-              </div>
-
-              <h3 className={`font-poppins font-bold text-white mb-2 ${featured ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-xl'}`}>
-                {doc.title}
-              </h3>
-
-              <div className="text-sm text-cyan-300 font-medium mb-2">{doc.company}</div>
-
-              <p className="text-gray-400 text-sm leading-relaxed mb-4 flex-grow">{doc.description}</p>
-
-              <div className="text-xs text-gray-500 mb-5">{doc.date}</div>
-
-              {/* Actions */}
-              <div className="flex flex-wrap gap-3 mt-auto">
-                <motion.button
-                  type="button"
-                  onClick={() => onView(doc)}
-                  whileHover={{ scale: 1.08 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-gradient-to-r ${doc.gradient} shadow-lg`}
-                >
-                  <EyeIcon className="w-4 h-4" />
-                  View
-                </motion.button>
-
-                <motion.a
-                  href={doc.image}
-                  download={doc.fileName}
-                  whileHover={{ scale: 1.08 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 glass-card rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:border-purple-400/50"
-                >
-                  <DownloadIcon className="w-4 h-4" />
-                  Download
-                </motion.a>
-              </div>
-            </motion.div>
+            <motion.a
+              href={doc.image}
+              download={doc.fileName}
+              whileTap={{ scale: 0.97 }}
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-gray-300 border border-white/15 hover:text-white hover:bg-white/5 transition"
+            >
+              <DownloadIcon className="w-4 h-4" />
+              Download
+            </motion.a>
           </div>
-        </motion.article>
-      </div>
+        </div>
+      </motion.article>
     </motion.div>
   )
 }
