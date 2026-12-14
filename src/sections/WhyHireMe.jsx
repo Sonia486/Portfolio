@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 // ========== CUSTOM SVG ICONS ==========
 const LightbulbIcon = ({ className }) => (
@@ -19,39 +19,80 @@ const RocketIcon = ({ className }) => (
   </svg>
 )
 
+const AndroidAppIcon = ({ className }) => (
+  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18v-6a6 6 0 0112 0v6H6zm2-13l1.5 2m6.5-2l-1.5 2M9.5 12h.01m4.99 0h.01"/>
+  </svg>
+)
+
+const BrainIcon = ({ className }) => (
+  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 0V7a3 3 0 00-3-3zm6 0a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 0"/>
+  </svg>
+)
+
+const BranchIcon = ({ className }) => (
+  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 3v12m0 0a3 3 0 100 6 3 3 0 000-6zm12-6a3 3 0 100-6 3 3 0 000 6zm0 0a9 9 0 01-9 9"/>
+  </svg>
+)
+
 const reasons = [
   {
     icon: LightbulbIcon,
     title: 'Clean UI',
     description: 'I design pixel-perfect, modern interfaces that are visually appealing and easy to navigate.',
     color: 'from-purple-500 to-pink-500',
-    delay: 0,
+    tags: ['HTML', 'CSS', 'Modern UI'],
   },
   {
     icon: ZapIcon,
     title: 'Responsive Design',
     description: 'Every project I build works flawlessly across all devices - mobile, tablet, and desktop.',
     color: 'from-cyan-500 to-blue-500',
-    delay: 0.2,
+    tags: ['Mobile', 'Tablet', 'Desktop'],
   },
   {
     icon: RocketIcon,
     title: 'React Development',
     description: 'I create dynamic, interactive web apps using modern React with smooth animations.',
     color: 'from-purple-500 to-cyan-500',
-    delay: 0.4,
+    tags: ['React', 'JavaScript'],
+  },
+  {
+    icon: AndroidAppIcon,
+    title: 'Android App Development',
+    description: 'I build user-friendly mobile apps with Kotlin, Jetpack Compose and Flutter, using Firebase for backend services.',
+    color: 'from-emerald-500 to-teal-500',
+    tags: ['Kotlin', 'Flutter', 'Firebase'],
+  },
+  {
+    icon: BrainIcon,
+    title: 'AI Development',
+    description: 'I build AI-powered solutions with Python, using TensorFlow, Keras and Flask to turn ideas into smart features.',
+    color: 'from-fuchsia-500 to-purple-500',
+    tags: ['Python', 'TensorFlow', 'Flask'],
+  },
+  {
+    icon: BranchIcon,
+    title: 'Organized Workflow',
+    description: 'I manage my code with Git and GitHub, keeping projects structured, trackable and easy to maintain.',
+    color: 'from-blue-500 to-indigo-500',
+    tags: ['Git', 'GitHub'],
   },
 ]
 
 export default function WhyHireMe() {
+  const reduceMotion = useReducedMotion()
+
   return (
-    <section className="relative z-10 py-20 px-6">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative z-10 py-16 md:py-20 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
           <motion.div
             initial={{ width: 0 }}
@@ -62,46 +103,47 @@ export default function WhyHireMe() {
           <h2 className="font-poppins text-3xl md:text-4xl font-bold mb-4">
             Why <span className="gradient-text">Hire Me?</span>
           </h2>
+          <p className="text-gray-400 max-w-xl mx-auto">
+            Web, Android and AI skills brought together to build complete, user-friendly products
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {reasons.map((reason) => (
-            <motion.div
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+          {reasons.map((reason, index) => (
+            <motion.article
               key={reason.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: reduceMotion ? 0 : 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: reason.delay }}
-              whileHover={{ 
-                scale: 1.03, 
-                y: -5,
-              }}
-              className="glass-card p-8 relative overflow-hidden group"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: (index % 3) * 0.15, ease: 'easeOut' }}
+              className="h-full"
             >
-              {/* Background Gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${reason.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
-              
-              <div className="relative z-10">
-                <motion.div
-                  whileHover={{ rotate: 360, scale: 1.1 }}
-                  transition={{ duration: 0.6 }}
-                  className={`w-14 h-14 rounded-xl bg-gradient-to-br ${reason.color} flex items-center justify-center mb-6`}
-                >
-                  <reason.icon className="w-7 h-7 text-white" />
-                </motion.div>
+              <div className="group relative h-full flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 sm:p-7 shadow-xl shadow-black/30 transition duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:shadow-2xl">
+                {/* Top accent line and soft glow */}
+                <span className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${reason.color}`} />
+                <span className={`pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-gradient-to-br ${reason.color} opacity-10 blur-3xl transition-opacity duration-500 group-hover:opacity-25`} />
 
-                <h3 className="font-poppins font-bold text-xl mb-3 text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-cyan-400 transition-all">
+                <div className={`relative flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${reason.color} mb-5 shadow-lg transition-transform duration-300 group-hover:scale-110`}>
+                  <reason.icon className="w-6 h-6 text-white" />
+                </div>
+
+                <h3 className="relative font-poppins font-semibold text-lg mb-2 text-white">
                   {reason.title}
                 </h3>
 
-                <p className="text-gray-400 text-sm leading-relaxed">
+                <p className="relative text-gray-400 text-sm leading-relaxed mb-5 flex-grow">
                   {reason.description}
                 </p>
-              </div>
 
-              {/* Corner Decoration */}
-              <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-br from-purple-500/10 to-cyan-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
-            </motion.div>
+                <ul className="relative flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                  {reason.tags.map((tag) => (
+                    <li key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>
