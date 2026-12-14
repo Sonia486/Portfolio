@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import GlitchText from '../components/GlitchText'
 
@@ -33,6 +34,27 @@ const SparklesIcon = ({ className }) => (
   </svg>
 )
 
+
+// ========== ROLES & SKILLS ==========
+const roles = ['Frontend React Developer', 'Android App Developer', 'AI Developer']
+
+const skillGroups = [
+  {
+    title: 'Frontend',
+    color: 'text-purple-300',
+    skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Bootstrap'],
+  },
+  {
+    title: 'Android Apps',
+    color: 'text-emerald-300',
+    skills: ['Kotlin', 'Jetpack Compose', 'Flutter', 'Dart', 'Firebase', 'Android Studio'],
+  },
+  {
+    title: 'AI Development',
+    color: 'text-cyan-300',
+    skills: ['Python', 'TensorFlow', 'Keras', 'Flask'],
+  },
+]
 
 // Animation Variants
 const containerVariants = {
@@ -71,8 +93,17 @@ const slideInRight = {
 }
 
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRoleIndex((current) => (current + 1) % roles.length)
+    }, 3000)
+    return () => clearInterval(timer)
+  }, [])
+
   return (
-    <section className="relative min-h-screen flex items-center px-6 pt-24 pb-12 overflow-hidden">
+    <section className="relative min-h-screen flex items-center px-6 pt-24 pb-28 overflow-hidden">
       {/* Background Grid Effect */}
       <div className="absolute inset-0 opacity-[0.03]" style={{
         backgroundImage: `linear-gradient(rgba(168, 85, 247, 0.3) 1px, transparent 1px),
@@ -137,7 +168,18 @@ export default function Hero() {
               <SparklesIcon className="w-5 h-5 text-purple-400" />
             </motion.div>
             <h2 className="font-poppins text-xl md:text-2xl text-gray-300 tracking-wide">
-              <GlitchText text="Frontend React Developer" />
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={roles[roleIndex]}
+                  className="inline-block"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <GlitchText text={roles[roleIndex]} />
+                </motion.span>
+              </AnimatePresence>
             </h2>
           </motion.div>
 
@@ -146,10 +188,33 @@ export default function Hero() {
             variants={itemVariants}
             className="text-gray-400 leading-relaxed max-w-lg text-sm md:text-base"
           >
-            I build modern, responsive, and user-friendly web applications using React, 
-            JavaScript, HTML, and CSS. I enjoy creating clean interfaces and interactive 
-            user experiences while continuously improving my development skills.
+            I build modern, responsive web applications with React, Android apps with
+            Kotlin and Flutter, and AI-powered solutions with Python. I enjoy creating
+            clean interfaces and smart, user-friendly experiences while continuously
+            improving my development skills.
           </motion.p>
+
+          {/* ========== SKILLS ========== */}
+          <motion.div variants={itemVariants} className="space-y-3 max-w-xl">
+            {skillGroups.map((group) => (
+              <div key={group.title}>
+                <h3 className={`font-poppins text-xs font-semibold uppercase tracking-widest mb-2 ${group.color}`}>
+                  {group.title}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <motion.span
+                      key={skill}
+                      whileHover={{ y: -3 }}
+                      className="glass-card px-3 py-1.5 rounded-lg text-xs text-gray-300 cursor-default"
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </motion.div>
 
           {/* ========== BUTTONS - ALL USING <Link> ========== */}
           <motion.div variants={itemVariants} className="flex flex-wrap gap-4 pt-2">
@@ -281,6 +346,8 @@ export default function Hero() {
             { tech: 'JS', color: 'text-yellow-400 border-yellow-400/30', top: '25%', left: '80%' },
             { tech: 'CSS', color: 'text-cyan-400 border-cyan-400/30', top: '70%', left: '8%' },
             { tech: 'HTML', color: 'text-orange-400 border-orange-400/30', top: '80%', left: '75%' },
+            { tech: 'Android', color: 'text-emerald-400 border-emerald-400/30', top: '-20%', left: '42%' },
+            { tech: 'AI', color: 'text-pink-400 border-pink-400/30', top: '110%', left: '44%' },
           ].map((item, i) => (
             <motion.div
               key={item.tech}
