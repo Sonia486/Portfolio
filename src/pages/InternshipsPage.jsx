@@ -93,6 +93,17 @@ const sections = [
         fileName: 'WebEra-Offer-Letter.png',
         icon: BriefcaseIcon,
       },
+      {
+        id: 5,
+        type: 'Offer Letter',
+        title: 'Web Development and Designing Intern',
+        company: 'Oasis Infobyte',
+        date: '05 Dec 2026',
+        description: 'One-month internship offer in Web Development and Designing under the Oasis Infobyte fellowship program.',
+        image: asset('Oasisoffer.png'),
+        fileName: 'Oasis-Infobyte-Offer-Letter.png',
+        icon: BriefcaseIcon,
+      },
     ],
   },
   {
