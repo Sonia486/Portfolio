@@ -42,6 +42,12 @@ const SparklesIcon = ({ className }) => (
   </svg>
 )
 
+const GraduationCapIcon = ({ className }) => (
+  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+  </svg>
+)
+
 // ========== DATA (section wise) ==========
 const sections = [
   {
@@ -123,6 +129,37 @@ const sections = [
         image: asset('Micro1.png'),
         fileName: 'Micro1-AI-Interview-Certificate.png',
         icon: SparklesIcon,
+      },
+    ],
+  },
+  {
+    key: 'diplomas',
+    heading: 'Diplomas &',
+    highlight: 'Courses',
+    icon: GraduationCapIcon,
+    featured: false,
+    items: [
+      {
+        id: 6,
+        type: 'Diploma',
+        title: 'Web Development (4-Month Course)',
+        company: 'Bano Qabil Institute, Alkhidmat Foundation',
+        date: 'Summer 2026 • BQ Campus Gujrat',
+        description: 'Provisional certificate of course completion for the 4-month Web Development course at Bano Qabil Institute, Gujrat.',
+        image: asset('banoqabil.png'),
+        fileName: 'Bano-Qabil-Web-Development-Certificate.png',
+        icon: GraduationCapIcon,
+      },
+      {
+        id: 7,
+        type: 'Diploma',
+        title: 'Course Completion Certificate',
+        company: 'Foundation Institute of Technology (Fauji Foundation)',
+        date: '29 May 2023 – 18 Aug 2023 • Gujrat',
+        description: 'Certificate for attending and qualifying a course at Foundation Institute of Technology, Gujrat, under Fauji Foundation.',
+        image: asset('fuijifoundation.png'),
+        fileName: 'Fauji-Foundation-FIT-Certificate.png',
+        icon: GraduationCapIcon,
       },
     ],
   },
@@ -276,7 +313,7 @@ export default function InternshipsPage() {
           </h1>
 
           <p className="text-gray-400 max-w-2xl mx-auto">
-            A collection of my internship offer letters, completion certificates, and AI interview achievement.
+            A collection of my internship offer letters, completion certificates, diplomas, and AI interview achievement.
           </p>
         </motion.div>
 
